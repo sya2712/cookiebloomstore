@@ -1,0 +1,375 @@
+/* ==================================== */
+/* 1. CSS Custom Properties (Variables) */
+/* ==================================== */
+:root {
+  /* Pastel Colors Palette (Sweet & Soft) */
+  --color-mint: #D4EDDA;        /* Primary/Header: Very Light Mint */
+  --color-peach: #FFE0B2;       /* Secondary/Buttons: Light Peach */
+  --color-lavender: #E6E0F8;    /* Tertiary/Accent: Soft Lavender */
+  
+  /* Neutral & Text Colors (Minimalist Focus) */
+  --color-background: #F8F8F8;  /* Page Background: Off-White/Light Gray */
+  --color-surface: #FFFFFF;     /* Cards/Forms Background: Clean White */
+  --color-text-dark: #36454F;   /* Primary Text: Charcoal Gray for Readability */
+  --color-text-light: #708090;  /* Secondary Text/Labels: Slate Gray */
+  --color-link: #6B5B95;        /* Link Color: Darker Lavender */
+  
+  /* Status & Price Colors */
+  --color-success: #C8E6C9;      /* Pastel Green for Success/Completed */
+  --color-error: #FFCDD2;        /* Pastel Red for Errors/Cancelled */
+  --color-price: #4C9E9A;        /* Minty Green for Price */
+
+  /* Spacing and Styling */
+  --border-radius-base: 8px;
+  --box-shadow-subtle: 0 2px 5px rgba(0, 0, 0, 0.05); /* Soft Shadow */
+  --transition-speed: 0.3s;
+}
+
+/* ==================================== */
+/* 2. Base & Layout Styles */
+/* ==================================== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  background-color: var(--color-background);
+  color: var(--color-text-dark);
+  margin: 0;
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  color: var(--color-text-dark);
+  font-weight: 600;
+  margin-top: 0;
+}
+
+.container {
+  max-width: 1200px;
+  padding: 20px;
+  margin: 0 auto;
+}
+
+/* ==================================== */
+/* 3. Header & Navigation (Clean and Simple) */
+/* ==================================== */
+.site-header {
+  background-color: var(--color-mint); /* Light Mint Header */
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: var(--box-shadow-subtle);
+}
+
+.brand {
+  font-size: 1.8em;
+  font-weight: 700;
+  color: var(--color-text-dark);
+  text-decoration: none;
+  letter-spacing: -0.5px;
+}
+
+nav a, .site-header span {
+  color: var(--color-link);
+  text-decoration: none;
+  margin-left: 20px;
+  padding: 5px 10px;
+  transition: var(--transition-speed);
+}
+
+nav a:hover {
+  background-color: rgba(255, 255, 255, 0.5);
+  border-radius: 4px;
+  color: var(--color-text-dark);
+}
+
+/* ==================================== */
+/* 4. Buttons and Links (Peach Accent) */
+/* ==================================== */
+/* Standard Links */
+a {
+  color: var(--color-link);
+  text-decoration: none;
+  transition: color var(--transition-speed);
+}
+
+a:hover {
+  text-decoration: underline;
+  color: var(--color-text-dark);
+}
+
+/* Primary Buttons (All CTAs, including form submit) */
+.btn, button[type="submit"] {
+  display: inline-block;
+  background-color: var(--color-peach); /* Pale Peach Button */
+  color: var(--color-text-dark);
+  border: 1px solid #FFC38C; /* Slightly darker peach border */
+  padding: 12px 25px;
+  text-align: center;
+  text-decoration: none;
+  border-radius: var(--border-radius-base);
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1em;
+  transition: var(--transition-speed);
+  margin-top: 10px;
+}
+
+.btn:hover, button[type="submit"]:hover {
+  background-color: #FFCFA8; /* Darker Peach on hover */
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.btn-delete {
+  background-color: var(--color-error); /* Pastel Red for Delete */
+  border-color: #E57373;
+  color: var(--color-text-dark);
+  font-size: 0.9em;
+  padding: 8px 15px;
+}
+
+/* ==================================== */
+/* 5. Forms (Login, Register, Admin Forms) */
+/* ==================================== */
+form {
+  background-color: var(--color-surface);
+  padding: 30px;
+  border-radius: var(--border-radius-base);
+  box-shadow: var(--box-shadow-subtle);
+  max-width: 500px;
+  margin: 30px auto;
+}
+
+label {
+  display: block;
+  margin-bottom: 20px;
+  font-weight: 500;
+  color: var(--color-text-dark);
+  font-size: 0.95em;
+}
+
+input[type="text"], 
+input[type="email"], 
+input[type="password"],
+input[type="number"],
+select,
+textarea {
+  width: 100%;
+  padding: 12px;
+  margin-top: 5px;
+  border: 1px solid var(--color-lavender); /* Lavender border */
+  border-radius: 5px;
+  background-color: var(--color-background);
+  font-size: 1em;
+  transition: border-color 0.2s;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: var(--color-mint); /* Mint focus border */
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(212, 237, 218, 0.5); /* Soft glow */
+}
+
+/* ==================================== */
+/* 6. Messages & Status */
+/* ==================================== */
+.error, .notice, .msg {
+  padding: 15px;
+  margin-bottom: 20px;
+  border-radius: var(--border-radius-base);
+  font-weight: 500;
+  border: 1px solid;
+}
+
+.error {
+  background-color: var(--color-error);
+  border-color: #E57373;
+  color: #8B0000;
+}
+
+.notice, .msg {
+  background-color: var(--color-success);
+  border-color: #81C784;
+  color: #388E3C;
+}
+
+/* Admin Status Badges */
+.status-active, .status-inactive, .status-pending, .status-processing, .status-completed, .status-cancelled {
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 0.85em;
+    font-weight: 700;
+    display: inline-block;
+}
+
+.status-active, .status-completed {
+    background-color: var(--color-success);
+    color: #388E3C;
+}
+
+.status-inactive, .status-cancelled {
+    background-color: var(--color-error);
+    color: #8B0000;
+}
+
+.status-pending, .status-processing {
+    background-color: var(--color-peach);
+    color: #9C6500;
+}
+
+/* ==================================== */
+/* 7. Product Grid & Cards */
+/* ==================================== */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  margin-top: 30px;
+}
+
+.product-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-lavender); /* Subtle border */
+  border-radius: var(--border-radius-base);
+  padding: 20px;
+  text-align: center;
+  box-shadow: var(--box-shadow-subtle);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.product-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+}
+
+.product-card img {
+  max-width: 100%;
+  height: auto;
+  min-height: 200px;
+  object-fit: cover;
+  border-radius: 5px;
+  margin-bottom: 15px;
+}
+
+.product-card h3 {
+  font-size: 1.3em;
+  margin-bottom: 5px;
+}
+
+.product-card .price {
+    color: var(--color-price); /* Minty Green Price */
+    font-size: 1.6em;
+    font-weight: 700;
+    margin-bottom: 15px;
+    display: block;
+}
+
+/* ==================================== */
+/* 8. Data Tables (Cart & Admin) */
+/* ==================================== */
+.cart-table, .table-data, table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--color-surface);
+  border-radius: var(--border-radius-base);
+  overflow: hidden;
+  margin-top: 25px;
+  box-shadow: var(--box-shadow-subtle);
+  font-size: 0.95em;
+}
+
+.cart-table th, .table-data th, table th {
+  background-color: var(--color-lavender); /* Lavender Header for tables */
+  color: var(--color-text-dark);
+  padding: 15px 12px;
+  text-align: left;
+  font-weight: 600;
+}
+
+.cart-table td, .table-data td, table td {
+  padding: 12px;
+  border-bottom: 1px solid #EDEDED;
+  vertical-align: middle;
+}
+
+.cart-table tbody tr:last-child td, .table-data tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.cart-table tfoot td {
+  font-weight: 700;
+  background-color: var(--color-mint);
+  font-size: 1.1em;
+}
+
+/* Admin Dashboard Boxes (Report Sale) */
+.report-summary {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 30px;
+    justify-content: space-between;
+}
+
+.report-summary .box {
+    flex: 1;
+    background-color: var(--color-surface);
+    padding: 20px;
+    border-radius: var(--border-radius-base);
+    box-shadow: var(--box-shadow-subtle);
+    border-left: 5px solid var(--color-peach);
+}
+
+.report-summary .box h3 {
+    color: var(--color-text-light);
+    font-size: 1em;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.report-summary .box strong {
+    font-size: 2em;
+    color: var(--color-price);
+    display: block;
+}
+
+/* ==================================== */
+/* 9. Utility & Media Queries (Responsive) */
+/* ==================================== */
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+.text-muted { color: var(--color-text-light); }
+.mt-20 { margin-top: 20px; }
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .site-header {
+    flex-direction: column;
+    padding: 15px 20px;
+  }
+  nav {
+    margin-top: 10px;
+    text-align: center;
+  }
+  nav a, .site-header span {
+    margin: 5px 10px;
+    display: inline-block;
+  }
+  
+  .report-summary {
+      flex-direction: column;
+  }
+
+  .cart-table, .table-data, table {
+      display: block;
+      overflow-x: auto;
+      white-space: nowrap;
+  }
+  
+  form {
+      max-width: 100%;
+  }
+}
